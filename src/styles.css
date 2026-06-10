@@ -1,0 +1,119 @@
+:root {
+  --bg: #f7f7f4;
+  --panel: #ffffff;
+  --ink: #1f2a24;
+  --muted: #5d6b62;
+  --line: #e1e5df;
+  --accent: #1d6b4f;
+  --accent-soft: #e7f2ec;
+  --warn-bg: #fdf6e3;
+  --warn-ink: #7a5b12;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px 80px; }
+
+header.site {
+  padding: 28px 0 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+header.site h1 { margin: 0 0 4px; font-size: 1.5rem; }
+header.site p { margin: 0; color: var(--muted); max-width: 70ch; }
+
+nav.tabs { display: flex; gap: 8px; margin: 16px 0 0; }
+nav.tabs button {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 8px 16px;
+  border-radius: 8px 8px 0 0;
+  border-bottom: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+nav.tabs button.active { color: var(--accent); font-weight: 600; background: var(--accent-soft); }
+
+.layout { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.panel h2 { margin: 0 0 12px; font-size: 1.05rem; }
+.panel h3 { margin: 18px 0 8px; font-size: 0.95rem; }
+
+label.field { display: block; margin-bottom: 14px; font-size: 0.9rem; }
+label.field .lbl { display: block; font-weight: 600; margin-bottom: 4px; }
+label.field .hint { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 3px; }
+
+input[type='number'], input[type='text'], select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: #fff;
+  color: var(--ink);
+}
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+
+.toggle { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
+.toggle button {
+  flex: 1; padding: 8px; border: none; background: #fff; cursor: pointer; font-size: 0.9rem; color: var(--muted);
+}
+.toggle button.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+.metric { display: flex; align-items: baseline; gap: 10px; margin: 6px 0; flex-wrap: wrap; }
+.metric .big { font-size: 1.9rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.metric .unit { color: var(--muted); }
+.metric .band { color: var(--muted); font-size: 0.85rem; }
+
+.note { background: var(--warn-bg); color: var(--warn-ink); border-radius: 6px; padding: 10px 12px; font-size: 0.85rem; margin: 10px 0; }
+.tag { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+
+.src { color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+
+pre.snippet {
+  background: #f3f5f2;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+button.action {
+  background: var(--accent); color: #fff; border: none; border-radius: 6px;
+  padding: 9px 18px; font-size: 0.9rem; cursor: pointer; font-weight: 600;
+}
+button.action.secondary { background: var(--panel); color: var(--accent); border: 1px solid var(--accent); }
+button.action:active { opacity: 0.85; }
+
+table.factors { border-collapse: collapse; width: 100%; font-size: 0.85rem; margin: 12px 0; }
+table.factors th, table.factors td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+table.factors th { background: var(--accent-soft); }
+
+footer.site { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; }
+
+.methodology { max-width: 80ch; }
+.methodology code, .methodology pre { font-family: var(--mono); font-size: 0.85em; }
+.methodology pre { background: #f3f5f2; padding: 12px; border-radius: 8px; overflow-x: auto; }
