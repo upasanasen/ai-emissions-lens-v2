@@ -1,4 +1,4 @@
-# AI Emissions Lens
+# TURING — Token Usage, Resources, Inference & Net-zero Guide
 
 Estimate the greenhouse-gas (CO₂e) and water footprint of an organisation's
 **LLM inference** usage, and turn it into a draft **ESRS E1-6** disclosure snippet.
