@@ -73,7 +73,7 @@ export default function App() {
   return (
     <div className="container">
       <header className="site">
-        <h1>AI Emissions Lens</h1>
+        <h1>TURING — Token Usage, Resources, Inference & Net-zero Guide</h1>
         <p>
           Estimate the CO₂e and water footprint of your organisation's LLM inference usage, and draft an
           ESRS E1-6 disclosure snippet. Everything runs in your browser — no data leaves this page.
